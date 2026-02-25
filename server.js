@@ -17,29 +17,42 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });
 });
 
-app.post("/api/transform", async (req, res) => {
-  const { image, prompt } = req.body;
+app.post("/api/analyze", async (req, res) => {
+  const { image, context } = req.body;
 
   if (!image) {
-    return res.status(400).json({ error: "No image provided." });
+    return res.status(400).json({ error: "No screenshot provided." });
   }
-
-  const basePrompt =
-    "Transform this product photo into a professional e-commerce product photograph. Clean white background, professional studio lighting, sharp focus, high resolution. The product should look premium and ready for a webshop listing. Keep the product exactly as it is — preserve all elements, labels, text, and details on the product — but dramatically improve the presentation, lighting, and background.";
-
-  const fullPrompt = prompt ? `${basePrompt} Additional instructions: ${prompt}` : basePrompt;
 
   const imageUrl = image.startsWith("data:") ? image : `data:image/jpeg;base64,${image}`;
 
+  const prompt = `You are "Screenshot Therapist" — a witty, insightful AI that analyzes chat screenshots and tells people what's REALLY going on.
+
+Analyze this chat screenshot carefully. Read every message, understand the dynamic between the people, and provide:
+
+1. **THE VIBE CHECK** (2-3 sentences): What's the overall energy/dynamic of this conversation? Be direct and a little sassy.
+
+2. **WHAT'S REALLY GOING ON** (3-5 bullet points): Read between the lines. What are the subtext, hidden signals, power dynamics, or red/green flags? Be specific — reference actual messages from the screenshot.
+
+3. **THE DIAGNOSIS** (1 sentence): Give a short, punchy "relationship diagnosis" like a therapist would — but make it entertaining. Examples: "Classic breadcrumbing with a side of attachment anxiety" or "This is healthy communication, you're overthinking it bestie."
+
+4. **SUGGESTED REPLIES** (give exactly 3 options):
+   - 😎 **Confident**: A reply that shows you're secure and unbothered
+   - 😏 **Flirty/Playful**: A fun, light reply
+   - 🧠 **Mature**: A thoughtful, emotionally intelligent reply
+
+${context ? `Additional context from the user: "${context}"` : ""}
+
+Keep the tone fun, gen-z friendly, slightly sassy but never mean. Use plain language. Be genuinely helpful underneath the humor. Format your response in clean markdown.`;
+
   const payload = JSON.stringify({
-    model: "google/gemini-3-pro-image-preview",
-    modalities: ["text", "image"],
+    model: "google/gemini-2.5-flash",
     messages: [
       {
         role: "user",
         content: [
           { type: "image_url", image_url: { url: imageUrl } },
-          { type: "text", text: fullPrompt },
+          { type: "text", text: prompt },
         ],
       },
     ],
@@ -49,9 +62,7 @@ app.post("/api/transform", async (req, res) => {
 
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {
-      if (attempt > 0) {
-        console.log(`Retry attempt ${attempt}/${MAX_RETRIES}...`);
-      }
+      if (attempt > 0) console.log(`Retry attempt ${attempt}/${MAX_RETRIES}...`);
 
       const result = await callOpenRouter(payload);
       const parsed = JSON.parse(result);
@@ -64,32 +75,28 @@ app.post("/api/transform", async (req, res) => {
       }
 
       const choice = parsed.choices && parsed.choices[0];
-      if (!choice) {
+      if (!choice || !choice.message) {
         lastError = "No response from AI service.";
         if (attempt < MAX_RETRIES) continue;
         return res.status(502).json({ error: lastError });
       }
 
-      const images = choice.message && choice.message.images;
-      if (!images || images.length === 0 || !images[0].image_url || !images[0].image_url.url) {
-        lastError = "The AI did not generate an image. Please try again with a clearer product photo.";
+      const content = choice.message.content;
+      if (!content || typeof content !== "string" || content.trim().length < 50) {
+        lastError = "The AI couldn't read this screenshot. Try a clearer image.";
         if (attempt < MAX_RETRIES) continue;
-        const textContent = choice.message && choice.message.content;
-        return res.status(502).json({
-          error: lastError,
-          detail: typeof textContent === "string" ? textContent : undefined,
-        });
+        return res.status(502).json({ error: lastError });
       }
 
-      return res.json({ image: images[0].image_url.url });
+      return res.json({ analysis: content });
     } catch (err) {
-      console.error(`Transform error (attempt ${attempt + 1}):`, err.message);
+      console.error(`Analyze error (attempt ${attempt + 1}):`, err.message);
       lastError = err.message;
       if (attempt < MAX_RETRIES) continue;
     }
   }
 
-  res.status(500).json({ error: "Failed to process image after multiple attempts. Please try again." });
+  res.status(500).json({ error: "Failed to analyze screenshot after multiple attempts. Please try again." });
 });
 
 function callOpenRouter(payload) {
@@ -112,7 +119,7 @@ function callOpenRouter(payload) {
     });
 
     req.on("error", reject);
-    req.setTimeout(180000, () => {
+    req.setTimeout(120000, () => {
       req.destroy(new Error("Request timed out"));
     });
     req.write(payload);
@@ -121,5 +128,5 @@ function callOpenRouter(payload) {
 }
 
 app.listen(PORT, () => {
-  console.log(`ProductShot AI running on port ${PORT}`);
+  console.log(`Screenshot Therapist running on port ${PORT}`);
 });

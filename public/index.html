@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProductShot AI — Professional Product Photography</title>
+  <title>Screenshot Therapist — What do your texts really mean?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #09090b;
       color: #e4e4e7;
       min-height: 100vh;
@@ -21,18 +21,17 @@
     }
 
     .container {
-      max-width: 880px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
       width: 100%;
     }
 
     header {
-      padding: 20px 0;
+      padding: 16px 0;
       border-bottom: 1px solid #18181b;
-      background: rgba(9, 9, 11, 0.8);
+      background: rgba(9, 9, 11, 0.85);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -45,343 +44,218 @@
     }
 
     .logo {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: #fafafa;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.3px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .logo-mark {
-      width: 26px;
-      height: 26px;
-      background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%);
-      border-radius: 7px;
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .logo-mark svg {
-      width: 14px;
-      height: 14px;
-      color: #fff;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
+      font-size: 14px;
     }
 
     .badge {
-      font-size: 11px;
-      font-weight: 500;
-      color: #a5b4fc;
-      background: rgba(99, 102, 241, 0.1);
-      border: 1px solid rgba(99, 102, 241, 0.15);
+      font-size: 10px;
+      font-weight: 600;
+      color: #f0abfc;
+      background: rgba(192, 132, 252, 0.1);
+      border: 1px solid rgba(192, 132, 252, 0.15);
       padding: 4px 10px;
       border-radius: 4px;
-      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
-    main {
-      flex: 1;
-      padding: 64px 0 80px;
-    }
+    main { flex: 1; padding: 48px 0 80px; }
 
     .hero {
       text-align: center;
-      margin-bottom: 48px;
+      margin-bottom: 40px;
     }
 
-    .hero-tag {
+    .hero-pill {
       display: inline-block;
       font-size: 12px;
       font-weight: 500;
-      color: #a5b4fc;
-      background: rgba(99, 102, 241, 0.08);
-      border: 1px solid rgba(99, 102, 241, 0.12);
+      color: #f0abfc;
+      background: rgba(192, 132, 252, 0.08);
+      border: 1px solid rgba(192, 132, 252, 0.12);
       padding: 6px 14px;
       border-radius: 20px;
-      margin-bottom: 20px;
-      letter-spacing: 0.2px;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: 44px;
-      font-weight: 700;
+      font-size: 38px;
+      font-weight: 800;
       color: #fafafa;
       letter-spacing: -1.5px;
-      line-height: 1.08;
-      margin-bottom: 16px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(135deg, #f472b6, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .hero p {
-      font-size: 17px;
+      font-size: 16px;
       color: #71717a;
-      max-width: 500px;
+      max-width: 440px;
       margin: 0 auto;
       line-height: 1.6;
     }
 
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: #18181b;
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 40px;
-      border: 1px solid #18181b;
-    }
-
-    .step {
-      background: #0f0f12;
-      padding: 24px 20px;
-      text-align: center;
-    }
-
-    .step-num {
-      font-size: 11px;
-      font-weight: 600;
-      color: #6366f1;
-      margin-bottom: 8px;
-      letter-spacing: 1px;
-    }
-
-    .step-title {
-      font-size: 13px;
-      font-weight: 500;
-      color: #d4d4d8;
-      line-height: 1.4;
-    }
-
     .card {
-      background: #0f0f12;
+      background: #0f0f13;
       border: 1px solid #1c1c22;
-      border-radius: 12px;
-      padding: 32px;
-      margin-bottom: 24px;
-    }
-
-    .upload-section {
-      margin-bottom: 0;
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 20px;
     }
 
     .drop-zone {
       border: 1.5px dashed #27272a;
-      border-radius: 10px;
-      padding: 56px 24px;
+      border-radius: 12px;
+      padding: 48px 20px;
       text-align: center;
       cursor: pointer;
       transition: border-color 0.25s, background 0.25s;
       background: rgba(255, 255, 255, 0.01);
-      position: relative;
     }
 
     .drop-zone:hover, .drop-zone.drag-over {
-      border-color: #6366f1;
-      background: rgba(99, 102, 241, 0.04);
+      border-color: #c084fc;
+      background: rgba(192, 132, 252, 0.03);
     }
 
     .drop-zone.has-image {
-      padding: 24px;
+      padding: 20px;
       border-style: solid;
       border-color: #27272a;
     }
 
     .drop-zone-icon {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 18px;
-      background: rgba(99, 102, 241, 0.08);
-      border-radius: 10px;
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 16px;
+      background: rgba(192, 132, 252, 0.08);
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .drop-zone-icon svg {
-      width: 22px;
-      height: 22px;
-      color: #6366f1;
+      font-size: 24px;
     }
 
     .drop-zone-text {
       font-size: 15px;
       color: #a1a1aa;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .drop-zone-text strong {
-      color: #6366f1;
-      font-weight: 500;
-    }
+    .drop-zone-text strong { color: #c084fc; font-weight: 500; }
 
-    .drop-zone-hint {
-      font-size: 12px;
-      color: #3f3f46;
-    }
+    .drop-zone-hint { font-size: 12px; color: #3f3f46; }
 
-    .drop-zone .preview-wrapper {
-      max-width: 400px;
-      margin: 0 auto;
-    }
+    .drop-zone .preview-wrapper { max-width: 320px; margin: 0 auto; }
 
     .drop-zone .preview-wrapper img {
       max-width: 100%;
-      max-height: 300px;
-      border-radius: 6px;
+      max-height: 280px;
+      border-radius: 8px;
       display: block;
       margin: 0 auto;
+      border: 1px solid #1c1c22;
     }
 
     .drop-zone .change-label {
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 12px;
       color: #52525b;
     }
 
-    #file-input {
-      display: none;
-    }
+    #file-input { display: none; }
 
-    .prompt-section {
-      margin-top: 20px;
-    }
+    .context-section { margin-top: 18px; }
 
-    .prompt-label {
-      font-size: 12px;
-      font-weight: 500;
+    .context-label {
+      font-size: 11px;
+      font-weight: 600;
       color: #52525b;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
     }
 
-    .prompt-input {
+    .context-input {
       width: 100%;
       background: #141418;
       border: 1px solid #27272a;
       border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 14px;
+      padding: 11px 14px;
+      font-size: 13px;
       color: #e4e4e7;
       font-family: inherit;
       outline: none;
       transition: border-color 0.2s;
-      resize: none;
-      height: 44px;
     }
 
-    .prompt-input::placeholder {
-      color: #3f3f46;
-    }
+    .context-input::placeholder { color: #3f3f46; }
+    .context-input:focus { border-color: #c084fc; }
 
-    .prompt-input:focus {
-      border-color: #6366f1;
-    }
-
-    .transform-btn {
+    .analyze-btn {
       width: 100%;
-      padding: 14px 24px;
-      background: #6366f1;
+      padding: 14px;
+      background: linear-gradient(135deg, #f472b6, #c084fc);
       color: #fff;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       font-family: inherit;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
-      letter-spacing: -0.2px;
+      transition: opacity 0.2s, transform 0.1s;
       margin-top: 16px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(99, 102, 241, 0.2);
+      letter-spacing: -0.2px;
     }
 
-    .transform-btn:hover {
-      background: #5558e6;
-      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3), 0 0 0 1px rgba(99, 102, 241, 0.3);
-    }
-
-    .transform-btn:active {
-      transform: scale(0.99);
-    }
-
-    .transform-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
+    .analyze-btn:hover { opacity: 0.9; }
+    .analyze-btn:active { transform: scale(0.99); }
+    .analyze-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
     .loading-section {
       display: none;
       text-align: center;
-      padding: 80px 0;
+      padding: 64px 0;
     }
 
-    .loading-section.visible {
-      display: block;
-      animation: fadeIn 0.3s ease;
+    .loading-section.visible { display: block; animation: fadeIn 0.3s ease; }
+
+    .loading-emoji {
+      font-size: 40px;
+      animation: bounce 1.2s ease-in-out infinite;
+      margin-bottom: 18px;
     }
 
-    .spinner-container {
-      position: relative;
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 24px;
-    }
+    .loading-text { font-size: 15px; color: #a1a1aa; margin-bottom: 4px; }
+    .loading-sub { font-size: 12px; color: #3f3f46; }
 
-    .spinner-ring {
-      width: 48px;
-      height: 48px;
-      border: 2.5px solid #1c1c22;
-      border-top-color: #6366f1;
-      border-radius: 50%;
-      animation: spin 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
-
-    .spinner-dot {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 8px;
-      height: 8px;
-      background: #6366f1;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      animation: pulse 1.5s ease-in-out infinite;
-    }
-
-    .loading-text {
-      font-size: 15px;
-      color: #a1a1aa;
-      margin-bottom: 6px;
-    }
-
-    .loading-sub {
-      font-size: 12px;
-      color: #3f3f46;
-    }
-
-    .loading-timer {
-      margin-top: 16px;
-      font-size: 28px;
-      font-weight: 600;
-      color: #27272a;
-      font-variant-numeric: tabular-nums;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-      50% { opacity: 0.4; transform: translate(-50%, -50%) scale(0.6); }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
     }
 
     @keyframes fadeIn {
@@ -394,65 +268,67 @@
       animation: fadeIn 0.4s ease;
     }
 
-    .result-section.visible {
-      display: block;
-    }
+    .result-section.visible { display: block; }
 
     .result-card {
-      background: #0f0f12;
+      background: #0f0f13;
       border: 1px solid #1c1c22;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
     }
 
     .result-header {
-      padding: 20px 24px;
+      padding: 18px 24px;
       border-bottom: 1px solid #1c1c22;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
+
+    .result-header-icon { font-size: 18px; }
 
     .result-title {
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       color: #fafafa;
-      letter-spacing: -0.3px;
     }
 
-    .comparison {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
+    .result-body {
+      padding: 24px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #d4d4d8;
     }
 
-    .comparison-card {
-      position: relative;
+    .result-body h2, .result-body strong {
+      color: #fafafa;
     }
 
-    .comparison-card + .comparison-card {
-      border-left: 1px solid #1c1c22;
-    }
-
-    .comparison-card img {
-      width: 100%;
-      display: block;
-      aspect-ratio: 1;
-      object-fit: contain;
-      background: #0a0a0d;
-      padding: 12px;
-    }
-
-    .comparison-label {
-      padding: 12px 16px;
-      font-size: 11px;
-      font-weight: 600;
-      color: #52525b;
+    .result-body h2 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 20px 0 8px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      border-top: 1px solid #1c1c22;
-      text-align: center;
+      letter-spacing: 0.3px;
     }
 
-    .comparison-label.enhanced {
-      color: #6366f1;
+    .result-body h2:first-child { margin-top: 0; }
+
+    .result-body ul {
+      padding-left: 18px;
+      margin: 6px 0;
+    }
+
+    .result-body li { margin-bottom: 6px; }
+
+    .result-body p { margin-bottom: 10px; }
+
+    .result-body code {
+      background: rgba(192, 132, 252, 0.1);
+      color: #e9d5ff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
     }
 
     .result-footer {
@@ -462,34 +338,31 @@
       gap: 10px;
     }
 
-    .download-btn {
+    .share-btn {
       flex: 1;
-      padding: 12px 24px;
+      padding: 11px;
       background: #fafafa;
       color: #09090b;
       border: none;
-      border-radius: 6px;
-      font-size: 14px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       transition: background 0.15s;
-      letter-spacing: -0.1px;
       text-align: center;
     }
 
-    .download-btn:hover {
-      background: #e4e4e7;
-    }
+    .share-btn:hover { background: #e4e4e7; }
 
     .new-btn {
       flex: 1;
-      padding: 12px;
+      padding: 11px;
       background: transparent;
       border: 1px solid #27272a;
-      border-radius: 6px;
+      border-radius: 8px;
       color: #71717a;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       font-family: inherit;
       cursor: pointer;
@@ -497,100 +370,38 @@
       text-align: center;
     }
 
-    .new-btn:hover {
-      border-color: #3f3f46;
-      color: #a1a1aa;
-    }
+    .new-btn:hover { border-color: #3f3f46; color: #a1a1aa; }
 
     .error-msg {
       display: none;
       background: rgba(239, 68, 68, 0.06);
       border: 1px solid rgba(239, 68, 68, 0.15);
       border-radius: 8px;
-      padding: 14px 18px;
+      padding: 12px 16px;
       font-size: 13px;
       color: #ef4444;
-      margin-top: 16px;
+      margin-top: 14px;
       animation: fadeIn 0.3s ease;
-      line-height: 1.5;
     }
 
-    .error-msg.visible {
-      display: block;
-    }
-
-    .retry-link {
-      color: #ef4444;
-      text-decoration: underline;
-      cursor: pointer;
-      font-weight: 500;
-    }
-
-    .retry-link:hover {
-      color: #f87171;
-    }
+    .error-msg.visible { display: block; }
 
     footer {
-      padding: 32px 0;
+      padding: 28px 0;
       border-top: 1px solid #18181b;
     }
 
-    footer .container {
-      text-align: center;
-    }
-
-    footer p {
-      font-size: 12px;
-      color: #27272a;
-    }
+    footer .container { text-align: center; }
+    footer p { font-size: 11px; color: #27272a; }
 
     @media (max-width: 640px) {
-      main {
-        padding: 40px 0 60px;
-      }
-
-      .hero {
-        margin-bottom: 32px;
-      }
-
-      .hero h1 {
-        font-size: 30px;
-        letter-spacing: -1px;
-      }
-
-      .hero p {
-        font-size: 15px;
-      }
-
-      .steps {
-        grid-template-columns: 1fr;
-      }
-
-      .card {
-        padding: 24px 20px;
-      }
-
-      .comparison {
-        grid-template-columns: 1fr;
-      }
-
-      .comparison-card + .comparison-card {
-        border-left: none;
-        border-top: 1px solid #1c1c22;
-      }
-
-      .comparison-card img {
-        aspect-ratio: auto;
-        max-height: 300px;
-      }
-
-      .drop-zone {
-        padding: 40px 16px;
-      }
-
-      .result-footer {
-        flex-direction: column;
-      }
+      main { padding: 32px 0 60px; }
+      .hero h1 { font-size: 28px; }
+      .hero p { font-size: 14px; }
+      .card { padding: 20px 16px; }
+      .drop-zone { padding: 36px 16px; }
+      .result-body { padding: 18px; }
+      .result-footer { flex-direction: column; }
     }
   </style>
 </head>
@@ -598,97 +409,57 @@
   <header>
     <div class="container">
       <div class="logo">
-        <div class="logo-mark">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/>
-          </svg>
-        </div>
-        ProductShot
+        <div class="logo-icon">🔮</div>
+        Screenshot Therapist
       </div>
-      <div class="header-right">
-        <div class="badge">Studio-quality photos</div>
-      </div>
+      <div class="badge">Free to use</div>
     </div>
   </header>
 
   <main>
     <div class="container">
       <div class="hero">
-        <div class="hero-tag">AI-powered product photography</div>
-        <h1>Transform your product photos</h1>
-        <p>Upload any product photo and get studio-quality, e-commerce-ready results in seconds. No photographer needed.</p>
-      </div>
-
-      <div class="steps" id="steps">
-        <div class="step">
-          <div class="step-num">01</div>
-          <div class="step-title">Upload your photo</div>
-        </div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <div class="step-title">AI enhances it</div>
-        </div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <div class="step-title">Download the result</div>
-        </div>
+        <div class="hero-pill">AI-powered text analysis</div>
+        <h1>What do your texts <span class="accent">really</span> mean?</h1>
+        <p>Upload a chat screenshot and let AI decode the subtext, red flags, and hidden signals.</p>
       </div>
 
       <div id="upload-card" class="card">
-        <div class="upload-section">
-          <div class="drop-zone" id="drop-zone">
-            <div class="drop-zone-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
-              </svg>
-            </div>
-            <div class="drop-zone-text">Drag and drop your product photo, or <strong>browse</strong></div>
-            <div class="drop-zone-hint">JPEG, PNG, or WebP — up to 10 MB</div>
-          </div>
-          <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp">
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-zone-icon">💬</div>
+          <div class="drop-zone-text">Drop your chat screenshot here, or <strong>browse</strong></div>
+          <div class="drop-zone-hint">WhatsApp, iMessage, Instagram, Tinder — any chat app works</div>
         </div>
+        <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp">
 
-        <div id="prompt-area" class="prompt-section" style="display:none;">
-          <div class="prompt-label">Additional instructions (optional)</div>
-          <input type="text" class="prompt-input" id="prompt-input" placeholder="e.g. lifestyle setting, wooden table, add shadow...">
+        <div id="context-area" class="context-section" style="display:none;">
+          <div class="context-label">Context (optional)</div>
+          <input type="text" class="context-input" id="context-input" placeholder="e.g. we've been talking for 2 weeks, they just cancelled plans again...">
         </div>
 
         <div id="action-area" style="display:none;">
-          <button class="transform-btn" id="transform-btn">Transform photo</button>
+          <button class="analyze-btn" id="analyze-btn">Analyze this conversation</button>
         </div>
 
         <div class="error-msg" id="error-msg"></div>
       </div>
 
       <div class="loading-section" id="loading">
-        <div class="spinner-container">
-          <div class="spinner-ring"></div>
-          <div class="spinner-dot"></div>
-        </div>
-        <div class="loading-text">Enhancing your product photo</div>
-        <div class="loading-sub">This typically takes 15–30 seconds</div>
-        <div class="loading-timer" id="loading-timer">0s</div>
+        <div class="loading-emoji">🔮</div>
+        <div class="loading-text">Your therapist is reading the chat...</div>
+        <div class="loading-sub">Analyzing vibes, subtext, and hidden signals</div>
       </div>
 
       <div class="result-section" id="result">
         <div class="result-card">
           <div class="result-header">
-            <div class="result-title">Your enhanced product photo</div>
+            <div class="result-header-icon">🧠</div>
+            <div class="result-title">Your Analysis</div>
           </div>
-          <div class="comparison">
-            <div class="comparison-card">
-              <img id="original-img" alt="Original photo">
-              <div class="comparison-label">Original</div>
-            </div>
-            <div class="comparison-card">
-              <img id="result-img" alt="Enhanced photo">
-              <div class="comparison-label enhanced">Enhanced</div>
-            </div>
-          </div>
+          <div class="result-body" id="result-body"></div>
           <div class="result-footer">
-            <button class="download-btn" id="download-btn">Download enhanced photo</button>
-            <button class="new-btn" id="new-btn">Transform another</button>
+            <button class="share-btn" id="copy-btn">Copy analysis</button>
+            <button class="new-btn" id="new-btn">Analyze another</button>
           </div>
         </div>
       </div>
@@ -697,54 +468,36 @@
 
   <footer>
     <div class="container">
-      <p>ProductShot AI</p>
+      <p>Screenshot Therapist</p>
     </div>
   </footer>
 
   <script>
     const dropZone = document.getElementById("drop-zone");
     const fileInput = document.getElementById("file-input");
-    const promptArea = document.getElementById("prompt-area");
+    const contextArea = document.getElementById("context-area");
+    const contextInput = document.getElementById("context-input");
     const actionArea = document.getElementById("action-area");
-    const promptInput = document.getElementById("prompt-input");
-    const transformBtn = document.getElementById("transform-btn");
+    const analyzeBtn = document.getElementById("analyze-btn");
     const loadingEl = document.getElementById("loading");
-    const loadingTimer = document.getElementById("loading-timer");
     const resultEl = document.getElementById("result");
+    const resultBody = document.getElementById("result-body");
     const errorEl = document.getElementById("error-msg");
-    const originalImg = document.getElementById("original-img");
-    const resultImg = document.getElementById("result-img");
-    const downloadBtn = document.getElementById("download-btn");
+    const copyBtn = document.getElementById("copy-btn");
     const newBtn = document.getElementById("new-btn");
     const uploadCard = document.getElementById("upload-card");
-    const stepsEl = document.getElementById("steps");
 
     let currentBase64 = null;
-    let resultBase64 = null;
-    let timerInterval = null;
 
     dropZone.addEventListener("click", () => fileInput.click());
-
-    dropZone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      dropZone.classList.add("drag-over");
-    });
-
-    dropZone.addEventListener("dragleave", () => {
-      dropZone.classList.remove("drag-over");
-    });
-
+    dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("drag-over"); });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("drag-over"));
     dropZone.addEventListener("drop", (e) => {
       e.preventDefault();
       dropZone.classList.remove("drag-over");
-      const file = e.dataTransfer.files[0];
-      if (file) handleFile(file);
+      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
     });
-
-    fileInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (file) handleFile(file);
-    });
+    fileInput.addEventListener("change", (e) => { if (e.target.files[0]) handleFile(e.target.files[0]); });
 
     function handleFile(file) {
       if (!file.type.match(/^image\/(jpeg|png|webp)$/)) {
@@ -756,121 +509,89 @@
         return;
       }
       hideError();
-
       const reader = new FileReader();
       reader.onload = (e) => {
         currentBase64 = e.target.result;
         dropZone.classList.add("has-image");
         dropZone.innerHTML =
-          '<div class="preview-wrapper">' +
-            '<img src="' + currentBase64 + '" alt="Uploaded product">' +
-          '</div>' +
-          '<div class="change-label">Click to change photo</div>';
-        promptArea.style.display = "block";
+          '<div class="preview-wrapper"><img src="' + currentBase64 + '" alt="Chat screenshot"></div>' +
+          '<div class="change-label">Click to change screenshot</div>';
+        contextArea.style.display = "block";
         actionArea.style.display = "block";
       };
       reader.readAsDataURL(file);
     }
 
-    function startTimer() {
-      let seconds = 0;
-      loadingTimer.textContent = "0s";
-      timerInterval = setInterval(() => {
-        seconds++;
-        loadingTimer.textContent = seconds + "s";
-      }, 1000);
-    }
+    analyzeBtn.addEventListener("click", doAnalyze);
 
-    function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-    }
-
-    transformBtn.addEventListener("click", () => doTransform());
-
-    async function doTransform() {
+    async function doAnalyze() {
       if (!currentBase64) return;
-
       hideError();
       uploadCard.style.display = "none";
-      stepsEl.style.display = "none";
       resultEl.classList.remove("visible");
       loadingEl.classList.add("visible");
-      startTimer();
 
       try {
-        const resp = await fetch("/api/transform", {
+        const resp = await fetch("/api/analyze", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             image: currentBase64,
-            prompt: promptInput.value.trim() || undefined,
+            context: contextInput.value.trim() || undefined,
           }),
         });
-
         const data = await resp.json();
+        if (!resp.ok || data.error) throw new Error(data.error || "Something went wrong.");
 
-        if (!resp.ok || data.error) {
-          throw new Error(data.error || "Something went wrong.");
-        }
-
-        resultBase64 = data.image;
-        originalImg.src = currentBase64;
-        resultImg.src = resultBase64;
-
-        stopTimer();
+        resultBody.innerHTML = markdownToHtml(data.analysis);
         loadingEl.classList.remove("visible");
         resultEl.classList.add("visible");
       } catch (err) {
-        stopTimer();
         loadingEl.classList.remove("visible");
         uploadCard.style.display = "block";
-        stepsEl.style.display = "grid";
-        showError(err.message + ' <span class="retry-link" onclick="doTransform()">Try again</span>');
+        showError(err.message + ' <span style="text-decoration:underline;cursor:pointer" onclick="doAnalyze()">Try again</span>');
       }
     }
 
-    downloadBtn.addEventListener("click", () => {
-      if (!resultBase64) return;
-      const a = document.createElement("a");
-      a.href = resultBase64;
-      a.download = "productshot-enhanced.png";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+    copyBtn.addEventListener("click", () => {
+      const text = resultBody.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => copyBtn.textContent = "Copy analysis", 2000);
+      });
     });
 
     newBtn.addEventListener("click", () => {
       currentBase64 = null;
-      resultBase64 = null;
       fileInput.value = "";
-      promptInput.value = "";
+      contextInput.value = "";
       resultEl.classList.remove("visible");
       dropZone.classList.remove("has-image");
       dropZone.innerHTML =
-        '<div class="drop-zone-icon">' +
-          '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">' +
-            '<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>' +
-          '</svg>' +
-        '</div>' +
-        '<div class="drop-zone-text">Drag and drop your product photo, or <strong>browse</strong></div>' +
-        '<div class="drop-zone-hint">JPEG, PNG, or WebP — up to 10 MB</div>';
+        '<div class="drop-zone-icon">💬</div>' +
+        '<div class="drop-zone-text">Drop your chat screenshot here, or <strong>browse</strong></div>' +
+        '<div class="drop-zone-hint">WhatsApp, iMessage, Instagram, Tinder — any chat app works</div>';
       uploadCard.style.display = "block";
-      stepsEl.style.display = "grid";
-      promptArea.style.display = "none";
+      contextArea.style.display = "none";
       actionArea.style.display = "none";
     });
 
-    function showError(msg) {
-      errorEl.innerHTML = msg;
-      errorEl.classList.add("visible");
-    }
+    function showError(msg) { errorEl.innerHTML = msg; errorEl.classList.add("visible"); }
+    function hideError() { errorEl.innerHTML = ""; errorEl.classList.remove("visible"); }
 
-    function hideError() {
-      errorEl.innerHTML = "";
-      errorEl.classList.remove("visible");
+    function markdownToHtml(md) {
+      return md
+        .replace(/^### (.+)$/gm, '<h2>$1</h2>')
+        .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/^\- (.+)$/gm, '<li>$1</li>')
+        .replace(/(<li>.*<\/li>\n?)+/g, (m) => '<ul>' + m + '</ul>')
+        .replace(/^\> (.+)$/gm, '<blockquote style="border-left:2px solid #c084fc;padding-left:12px;color:#a1a1aa;margin:10px 0">$1</blockquote>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\n\n/g, '</p><p>')
+        .replace(/\n/g, '<br>')
+        .replace(/^/, '<p>')
+        .replace(/$/, '</p>');
     }
   </script>
 </body>

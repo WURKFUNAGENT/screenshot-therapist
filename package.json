@@ -1,17 +1,12 @@
 {
-  "name": "productshot-ai",
+  "name": "screenshot-therapist",
   "version": "1.0.0",
-  "description": "Transform amateur product photos into professional e-commerce photography",
+  "description": "AI-powered chat screenshot analyzer — find out what your texts really mean",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "@solana/kit": "^5.5.1",
-    "@x402/core": "^2.4.0",
-    "@x402/fetch": "^2.4.0",
-    "@x402/svm": "^2.4.0",
-    "bs58": "^6.0.0",
     "express": "^4.21.0"
   },
   "engines": {
